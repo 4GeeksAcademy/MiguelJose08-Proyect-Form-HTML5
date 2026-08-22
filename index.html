@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Form Example</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome para los íconos de las tarjetas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Archivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light p-4">
+
+    <div class="container d-flex justify-content-center">
+        
+        <div class="card shadow-sm w-100 form-wrapper">
+
+            <!-- Header -->
+            <div class="card-header fs-3 fw-semibold py-3 bg-light border-bottom">
+                Payment form example
+            </div>
+
+            <!-- Formulario -->
+            <form action="#" method="POST">
+                <div class="card-body p-4">
+                    
+                    <!-- Alerta -->
+                    <div class="alert alert-danger mb-4" role="alert">
+                        Some fields are missing
+                    </div>
+
+                    <!-- Fila 1 -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="cardNumber" class="form-label">Card #</label>
+                            <input type="text" class="form-control" id="cardNumber" placeholder="XXXXXXXXXXXXXXXx" pattern="\d{16}" title="Debe contener 16 dígitos numéricos" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="cvc" class="form-label">CVC #</label>
+                            <input type="number" class="form-control" id="cvc" placeholder="0000" min="100" max="9999" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="expDate" class="form-label">Exp. Date</label>
+                            <input type="date" class="form-control" id="expDate" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="amount" class="form-label">Amount</label>
+                            <div class="input-group">
+                                <span class="input-group-text fw-bold">$</span>
+                                <input type="number" class="form-control" id="amount" placeholder="Amount" step="0.01" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fila 2 -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+
+                    <!-- Fila 3 -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text" class="form-control" id="city" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="state" class="form-label">State</label>
+                            <select id="state" class="form-select" required>
+                                <option value="" selected disabled>Pick a state</option>
+                                <option value="CA">California</option>
+                                <option value="FL">Florida</option>
+                                <option value="NY">New York</option>
+                                <option value="TX">Texas</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="postalCode" class="form-label">Postal Code</label>
+                            <input type="text" class="form-control" id="postalCode" pattern="[0-9]{5}" title="Debe contener 5 dígitos" required>
+                        </div>
+                    </div>
+
+                    <!-- Fila 4 -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">We accept:</label>
+                            <br>
+                            
+                            <div class="bg-secondary text-white p-2 rounded d-inline-block">
+                                <div class="form-check form-check-inline m-0 me-2">
+                                    <input class="form-check-input" type="radio" name="cardType" id="mastercard" value="mastercard" required>
+                                    <label class="form-check-label" for="mastercard"><i class="fa-brands fa-cc-mastercard fs-5"></i></label>
+                                </div>
+                                <div class="form-check form-check-inline m-0 me-2">
+                                    <input class="form-check-input" type="radio" name="cardType" id="visa" value="visa">
+                                    <label class="form-check-label" for="visa"><i class="fa-brands fa-cc-visa fs-5"></i></label>
+                                </div>
+                                <div class="form-check form-check-inline m-0 me-2">
+                                    <input class="form-check-input" type="radio" name="cardType" id="diners" value="diners">
+                                    <label class="form-check-label" for="diners"><i class="fa-brands fa-cc-diners-club fs-5"></i></label>
+                                </div>
+                                <div class="form-check form-check-inline m-0">
+                                    <input class="form-check-input" type="radio" name="cardType" id="amex" value="amex">
+                                    <label class="form-check-label" for="amex"><i class="fa-brands fa-cc-amex fs-5"></i></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="3"></textarea>
+                            <div class="form-text text-muted">Add any notes here.</div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Footer-->
+                <div class="card-footer bg-light d-flex justify-content-end py-3 border-top">
+                    <button type="button" class="btn btn-secondary me-2">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
